@@ -1,0 +1,28 @@
+[project]
+name = "hologram-gen"
+version = "0.1.0"
+description = "HoloDeck: Generative 3D + Computer Vision Workbench"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "mediapipe-model-maker",
+    "google-genai",
+    "opencv-python",
+    "torch",
+    "torchvision",
+    "huggingface",
+    "huggingface-hub",
+    "uvicorn",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["hologram-gen/src"]
